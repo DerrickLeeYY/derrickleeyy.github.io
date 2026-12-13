@@ -121,8 +121,6 @@ nav [aria-current]::after {
 .profile { position: relative; z-index: 1; }
 .place { gap: .42rem; color: var(--body); font-size: .97rem; font-weight: 490; }
 .place .icon { color: var(--accent); width: 1.13rem; height: 1.13rem; stroke-width: 2; }
-.place time { color: var(--muted); font-weight: 420; font-variant-numeric: tabular-nums; }
-.place time::before { content: "·"; padding: 0 .65rem 0 .22rem; }
 h1 {
   font-size: clamp(4rem, 7.45vw, 6.4rem);
   font-weight: 650;
@@ -130,7 +128,7 @@ h1 {
   letter-spacing: -.052em;
   margin: 1.05rem 0 0 -.054em;
 }
-h1 span {
+.missing h1 span {
   display: inline-block;
   margin-left: .055em;
   width: .135em;
@@ -250,8 +248,9 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; letter-spacing: -.
 .coursework th { text-align: left; font-weight: 430; }
 .coursework thead th { font-size: .875rem; font-weight: 590; color: var(--ink); }
 .coursework tbody tr { border-top: 1px solid var(--line); }
-.coursework th:last-child, .coursework td { text-align: right; padding-left: .75rem; }
-.coursework td { font-weight: 620; color: var(--accent); white-space: nowrap; }
+.coursework th:last-child { width: 1%; padding-left: .75rem; white-space: nowrap; }
+/* Leave room for a trailing sign without shifting the letter. */
+.coursework td { text-align: left; padding-left: 1.35rem; font-weight: 620; color: var(--accent); white-space: nowrap; }
 @media (min-width: 48.001rem) {
   #experience { display: flex; flex-direction: column; }
   #experience .timeline { display: flex; flex-direction: column; flex: 1; }
@@ -266,6 +265,31 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; letter-spacing: -.
 .paper-link .icon { width: 1.1rem; height: 1.1rem; }
 .honours li:not(:last-child) { border-bottom: 1px solid var(--line); padding-bottom: .78rem; margin-bottom: .78rem; }
 .honours h3 { font-size: 1.08rem; font-weight: 540; }
+
+/* Analytics preferences */
+#analytics-choice {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--paper);
+  border-top: 1px solid var(--edge);
+  color: var(--body);
+  font-size: .92rem;
+  padding: .75rem 0 calc(.75rem + env(safe-area-inset-bottom));
+}
+#analytics-choice .wrap, .choices { display: flex; align-items: center; gap: .65rem; }
+#analytics-choice .wrap { justify-content: space-between; gap: .75rem 1.5rem; }
+#analytics-choice a { color: var(--accent); text-decoration: underline; }
+.choices button { min-height: 2.75rem; padding: .45rem 1rem; color: var(--ink); border: 1px solid var(--edge); border-radius: .5rem; }
+.choices button:hover, .choices button:focus-visible { background: var(--wash); border-color: var(--accent); }
+#preferences:hover { color: var(--accent); }
+@media (max-width: 48rem) {
+  #analytics-choice .wrap { flex-direction: column; align-items: stretch; }
+  .choices button { flex: 1; }
+}
+@media (max-height: 32rem) {
+  #analytics-choice { position: static; }
+}
 
 /* Contact */
 footer { min-height: 6.6rem; justify-content: space-between; color: var(--muted); font-size: .95rem; gap: .6rem 1rem; }
@@ -363,7 +387,7 @@ footer { min-height: 6.6rem; justify-content: space-between; color: var(--muted)
 }
 
 @media print {
-  .masthead, .skip, .socials, .portrait, .icon, .back, .copy, .place time { display: none; }
+  #analytics-choice, #preferences, .masthead, .skip, .socials, .portrait, .icon, .back, .copy { display: none; }
   :root {
     color-scheme: light;
     --ink: #101724;
