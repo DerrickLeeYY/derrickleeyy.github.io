@@ -1,30 +1,37 @@
 # Derrick Lee
 
-One-page résumé for [www.derrickleeyy.com](https://www.derrickleeyy.com/). The website is plain HTML, CSS and a small optional script. All fonts and images are served from this repository.
+[www.derrickleeyy.com](https://www.derrickleeyy.com/) · [Download the CV](https://www.derrickleeyy.com/Derrick-Lee-CV.pdf)
 
-## Update the profile
+The profile and the PDF share one source, [public/index.html](public/index.html). The page uses plain HTML and CSS. A small optional script handles the mobile menu, dark mode, section highlighting, Singapore time and copying the email address.
 
-1. Open [the profile on GitHub](https://github.com/DerrickLeeYY/derrickleeyy.github.io/edit/main/public/index.html).
-2. Find the section you want to change. The headings in the source include PROFILE, EXPERIENCE, EDUCATION, RESEARCH and AWARDS. To add a role, copy an entire `<li>…</li>` entry and edit the text. Keep `class="current"` on the current role or degree.
-3. Preview the change and commit to `main`, or open a pull request and merge it when ready.
-4. Follow the [Pages deployment](https://github.com/DerrickLeeYY/derrickleeyy.github.io/actions/workflows/deploy.yml). Check the live page and the PDF once the run finishes.
+## Update the résumé
 
-A GitHub-connected coding assistant can do these steps. For example, ask it to “Add this conference paper to Research in DerrickLeeYY/derrickleeyy.github.io, verify the CV still fits on one A4 page and open a pull request.”
+With ChatGPT connected to this repository, you can ask it to edit and publish the site. For example, “Add my new paper to Research on www.derrickleeyy.com, check the PDF and publish it to GitHub Pages.”
 
-## Preview and maintain
+For a manual edit, use these steps.
 
-Open `public/index.html` in a browser. No local server or JavaScript packages are required. Use the browser’s print preview to check the CV layout.
+1. Open [the profile editor on GitHub](https://github.com/DerrickLeeYY/derrickleeyy.github.io/edit/main/public/index.html).
+2. Find the comment for PROFILE, EXPERIENCE, EDUCATION, RESEARCH or AWARDS. Edit the text or copy an entire `<li>…</li>` for a new role or award. The `current` class highlights an ongoing role or degree. Descriptions marked `print-only` appear in the downloadable CV. All text is public.
+3. Commit to `main` or merge your pull request. [GitHub Actions](https://github.com/DerrickLeeYY/derrickleeyy.github.io/actions/workflows/deploy.yml) generates the CV and publishes the contents of `public/` to GitHub Pages.
+4. Check the website and the CV after the deployment finishes. Keep the CV to one A4 page by shortening the descriptions when needed.
 
-- `public/index.html` contains the résumé. Text marked `print-only` adds short job descriptions and skills to the CV. Everything in this file is public.
-- `public/print.css` controls the A4 version. GitHub Actions runs WeasyPrint on the same HTML to create the downloadable PDF at deployment time. The generated PDF stays out of version control.
-- `public/styles.css` controls the screen layout. `public/profile.js` handles navigation, the time in Singapore, dark mode and the email copy button.
-- `public/assets/` contains the portrait, the two sizes of the Marina Bay illustration, the monogram and the Geist font with its licence.
-- `public/CNAME` preserves the custom domain. Keep the repository’s Pages source set to GitHub Actions.
+## Files and preview
 
-To reproduce the downloadable CV locally with [WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) 70.0 installed, run the following from the repository root.
+Open `public/index.html` directly in a browser. No JavaScript package installation is required.
+
+- `public/styles.css` controls the layout, colour themes and the scale around the portrait.
+- `public/print.css` controls the A4 résumé. You can check it with your browser’s print preview.
+- `public/profile.js` adds optional interactions. Content and links work without it.
+- `public/assets/` contains the original profile photo converted to WebP, the DL monogram and the local Geist font with its licence.
+- `public/404.html` directs visitors from retired pages to the profile.
+- `public/CNAME` keeps the custom domain. Keep the Pages source set to GitHub Actions.
+
+The PDF is generated during deployment. To run the same export locally with [WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) 70.0 installed, use this command from the repository root.
 
 ```sh
-weasyprint -q --pdf-tags public/index.html public/Derrick-Lee-CV.pdf
+weasyprint --pdf-tags public/index.html public/Derrick-Lee-CV.pdf
 ```
 
-The previous Astro site, including its project pages, is preserved in [the history before the redesign](https://github.com/DerrickLeeYY/derrickleeyy.github.io/tree/a789fa697c49380ebc594e26e1a87c7f4ee17767). To undo a change, revert its commit on GitHub and merge the revert into `main`.
+## Restore an older version
+
+Revert the relevant commit and merge the revert into `main`. The [original Astro site and university projects](https://github.com/DerrickLeeYY/derrickleeyy.github.io/tree/a789fa697c49380ebc594e26e1a87c7f4ee17767) remain in Git history.

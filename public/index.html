@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Derrick Lee — Mechanical Engineer &amp; PhD Researcher</title>
   <meta name="description" content="Derrick Lee is a mechanical engineer and PhD researcher at Nanyang Technological University, Singapore, studying compact, energy-efficient rotary compressors.">
+  <meta name="author" content="Derrick Lee">
   <link rel="canonical" href="https://www.derrickleeyy.com/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Derrick Lee — Mechanical Engineer &amp; PhD Researcher">
   <meta property="og:description" content="Rotary compressor research, experience and education at Nanyang Technological University, Singapore.">
   <meta property="og:url" content="https://www.derrickleeyy.com/">
-  <meta property="og:image" content="https://www.derrickleeyy.com/assets/marina-bay.webp">
-  <meta property="og:image:alt" content="Blue ink illustration of Singapore’s Marina Bay skyline">
+  <meta property="og:image" content="https://www.derrickleeyy.com/assets/portrait.webp">
+  <meta property="og:image:alt" content="Derrick Lee">
+  <meta property="og:image:width" content="484">
+  <meta property="og:image:height" content="484">
   <link rel="icon" type="image/svg+xml" href="assets/dl.svg">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -19,7 +22,7 @@
       if (localStorage.getItem("colour-scheme") === "dark") document.documentElement.dataset.theme = "dark";
     } catch { /* The page also works without access to browser storage. */ }
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css" media="screen">
   <link rel="stylesheet" href="print.css" media="print">
   <script src="profile.js" defer></script>
 </head>
@@ -59,16 +62,19 @@
 
   <main>
     <!-- PROFILE • This introduction also appears on the printable CV. -->
-    <section id="about" class="hero" aria-labelledby="name">
+    <section id="about" tabindex="-1" class="hero" aria-labelledby="name">
       <div class="wrap">
         <div class="profile">
-          <img class="portrait" src="assets/derrick-lee.webp" width="360" height="360" alt="Derrick Lee">
-          <h1 id="name">Derrick Lee<span aria-hidden="true">.</span></h1>
+          <p class="place">
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+            Singapore <time id="singapore-time" aria-label="Local time in Singapore" hidden></time>
+          </p>
+          <h1 id="name">Derrick Lee<span aria-hidden="true"></span></h1>
           <p class="role">Mechanical Engineer &amp; PhD Researcher</p>
-          <p class="intro">At Nanyang Technological University, I design and model compact, energy-efficient rotary compressors.</p>
+          <p class="intro">I design and model compact, energy&#8209;efficient rotary compressors at Nanyang Technological University.</p>
           <div class="socials">
             <a class="button email" href="mailto:derrickleeyy@gmail.com">
-              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Get in touch
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email me
             </a>
             <a class="network" href="https://www.linkedin.com/in/derrick-lee-yy/">
               <svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn
@@ -84,15 +90,10 @@
             <a href="https://github.com/DerrickLeeYY">GitHub</a>
           </div>
         </div>
-        <div class="scene">
-          <img class="skyline" alt="" width="1600" height="763"
-               srcset="assets/marina-bay-small.webp 900w, assets/marina-bay.webp 1600w"
-               sizes="(max-width: 760px) 100vw, (min-width: 1520px) 880px, 59vw"
-               src="assets/marina-bay.webp" fetchpriority="high">
-          <div class="place">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Singapore
-            <time id="singapore-time" aria-label="Local time in Singapore" hidden></time>
-          </div>
+        <div class="portrait" aria-hidden="true">
+          <div class="scale"></div>
+          <div class="axes"></div>
+          <img src="assets/portrait.webp" alt="" width="484" height="484" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -100,20 +101,20 @@
     <div class="wrap">
       <div class="pair">
         <!-- EXPERIENCE • Add a role by copying one whole <li> block. -->
-        <section id="experience" aria-labelledby="work-heading">
+        <section id="experience" tabindex="-1" aria-labelledby="work-heading">
           <h2 id="work-heading"><svg class="icon" aria-hidden="true"><use href="#case"/></svg>Experience</h2>
           <ol class="timeline">
             <li class="current">
               <h3>PhD Researcher</h3>
               <span class="date">2025 – Present</span>
               <p>Nanyang Technological University</p>
-              <p class="print-only">Modelled compressor geometry, thermodynamics and friction in Python to assess the effect of design changes on capacity and efficiency.</p>
+              <p class="print-only">Build Python models to study how compressor geometry and friction affect cooling capacity and efficiency.</p>
             </li>
             <li>
               <h3>PhD Student Delegate</h3>
               <span class="date">May 2026</span>
               <p>Quest Ventures · Ho Chi Minh City</p>
-              <p class="print-only">Represented NTU and evaluated education technology products with startup founders and investors.</p>
+              <p class="print-only">Represented NTU in Vietnam and evaluated education technology products with founders and investors.</p>
             </li>
             <li>
               <h3>Operations Strategist</h3>
@@ -125,13 +126,13 @@
               <h3>Reliability Engineering Intern</h3>
               <span class="date">Jan – Jun 2023</span>
               <p>Linde Singapore</p>
-              <p class="print-only">Built a VBA tool that uses 20 years of maintenance data to guide component replacement decisions.</p>
+              <p class="print-only">Built a VBA tool that uses 20 years of maintenance data to help engineers decide when to replace parts.</p>
             </li>
           </ol>
         </section>
 
         <!-- EDUCATION -->
-        <section id="education" aria-labelledby="education-heading">
+        <section id="education" tabindex="-1" aria-labelledby="education-heading">
           <h2 id="education-heading"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Education</h2>
           <ol class="timeline">
             <li class="current">
@@ -142,12 +143,12 @@
             <li>
               <h3>PhD Student Exchange</h3>
               <span class="date">2026</span>
-              <p>National University of Singapore · Machine Vision</p>
+              <p>National University of Singapore · Machine&nbsp;Vision</p>
             </li>
             <li>
               <h3>BEng in Mechanical Engineering</h3>
               <span class="date">2020 – 2024</span>
-              <p>Nanyang Technological University · Honours with Distinction</p>
+              <p>Nanyang Technological University <span class="distinction">Honours with Distinction</span></p>
               <p class="print-only">Specialisation in Mechatronics and Robotics</p>
             </li>
             <li>
@@ -160,21 +161,21 @@
 
       <div class="pair secondary">
         <!-- RESEARCH • Link to the permanent conference record. -->
-        <section id="research" aria-labelledby="research-heading">
+        <section id="research" tabindex="-1" aria-labelledby="research-heading">
           <h2 id="research-heading"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Research</h2>
           <article class="publication">
             <h3><a href="https://docs.lib.purdue.edu/herrickconf/2026/icec/40/">Comparative Analysis of Single and Novel Dual-Vane Rotary Compressors: Geometry, Thermodynamics and Friction Loss Analysis</a></h3>
             <p>Yuan Yeh Derrick Lee and Kim Tiow Ooi</p>
-            <p>28th International Compressor Engineering Conference, Purdue University · 2026</p>
+            <p>28th International Compressor Engineering Conference, Purdue&nbsp;University · 2026</p>
             <a class="print-only doi" href="https://docs.lib.purdue.edu/herrickconf/2026/icec/40/">Purdue e-Pubs · Paper 1307 · DOI 10.5703/1288284318870</a>
             <a class="paper-link" href="https://docs.lib.purdue.edu/herrickconf/2026/icec/40/">
-              <svg class="icon" aria-hidden="true"><use href="#document"/></svg>View paper
+              <svg class="icon" aria-hidden="true"><use href="#document"/></svg>Read paper
             </a>
           </article>
         </section>
 
         <!-- AWARDS -->
-        <section id="awards" aria-labelledby="awards-heading">
+        <section id="awards" tabindex="-1" aria-labelledby="awards-heading">
           <h2 id="awards-heading"><svg class="icon" aria-hidden="true"><use href="#medal"/></svg>Awards</h2>
           <ul class="honours">
             <li><h3>Computational Intelligence Book Prize</h3><span class="date">2025</span></li>
@@ -200,9 +201,10 @@
       </button>
       <span role="status" class="copy-status"></span>
     </div>
+    <a class="back" href="#top">Back to top</a>
   </footer>
 
-  <!-- Reusable inline icons. No icon font or external scripts. -->
+  <!-- Reusable interface icons -->
   <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="moon" viewBox="0 0 24 24">
       <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>

@@ -2,7 +2,7 @@
 const header = document.querySelector(".masthead");
 const nav = document.querySelector("nav");
 const menu = document.querySelector(".menu");
-const compact = matchMedia("(max-width: 55rem)");
+const compact = matchMedia("(max-width: 58rem)");
 
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
