@@ -24,17 +24,6 @@ function markSection() {
 markSection();
 for (const event of ["scroll", "resize", "hashchange"]) window.addEventListener(event, markSection, { passive: true });
 
-const theme = document.querySelector(".theme");
-const root = document.documentElement;
-theme.hidden = false;
-theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-theme.addEventListener("click", () => {
-  const dark = root.dataset.theme !== "dark";
-  root.dataset.theme = dark ? "dark" : "light";
-  theme.setAttribute("aria-pressed", String(dark));
-  try { localStorage.setItem("colour-scheme", root.dataset.theme); } catch { /* Optional preference. */ }
-});
-
 const clock = document.getElementById("singapore-time");
 const clockFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "Asia/Singapore", hour: "2-digit", minute: "2-digit", hour12: true
