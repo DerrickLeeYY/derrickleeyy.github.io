@@ -17,15 +17,28 @@ Ask ChatGPT with GitHub access to this repository to edit and publish the page, 
 ## Visitor statistics
 
 1. Sign in to [Google Analytics](https://analytics.google.com/) with the Google account used for the old site. In **Admin → Data streams**, select the stream for www.derrickleeyy.com. Check that its measurement ID is `G-G2K21JPWJ9`. To change the destination, replace the `measurementId` in [public/profile.js](public/profile.js). This ID is public. Keep account credentials and API secrets out of the site.
-2. For a quick test, open [the live page](https://www.derrickleeyy.com/), choose **Allow** and look at **Reports → Realtime**. A browser that blocks analytics can prevent the visit from appearing.
-3. For a date range, use **Reports → User attributes → Overview** for active users by country and city. **Pages and screens** shows page views, which include repeat views. Search for the report by name if your menu differs.
+2. The public site sends cookieless page signals automatically, with analytics and ad storage denied. There is no prompt. Private previews, earlier refusals, Global Privacy Control and Do Not Track are excluded. Content blockers may prevent measurements.
+3. Standard GA4 reports [may omit these visits](https://support.google.com/analytics/answer/11161109) because the site does not collect the consented traffic needed for behavioural modelling. Do not interpret an empty report as zero traffic.
 
-Locations are approximate. Counts exclude people who ignore or decline the prompt, plus visits blocked by privacy tools. The Google tag runs only on the public domain after opt-in. Visitors can change their choice using **Cookie settings** in the footer. A refusal disables the tag and clears the site's analytics cookies. Local and private previews do not send visits.
+### Page views by location
+
+For event counts even when the standard reports are empty, an Analytics administrator can [link a BigQuery project](https://support.google.com/analytics/answer/9823238) and enable daily export for this stream. This optional setup is separate from publishing the site. Check project pricing and usage limits first. Once daily tables are available, replace PROJECT_ID and PROPERTY_ID below with the project ID and numeric GA4 property ID. This query counts page views from the previous 30 completed days where data is available. Repeat visits count again. Country and city are approximate and may be unavailable.
+
+```sql
+SELECT event_date, geo.country, geo.city, COUNT(*) AS page_views
+FROM `PROJECT_ID.analytics_PROPERTY_ID.events_*`
+WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE('Asia/Singapore'), INTERVAL 30 DAY))
+                        AND FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE('Asia/Singapore'), INTERVAL 1 DAY))
+  AND event_name = 'page_view'
+  AND device.web_info.hostname = 'www.derrickleeyy.com'
+GROUP BY event_date, geo.country, geo.city
+ORDER BY event_date DESC, page_views DESC
+```
 
 ## Files
 
 - `public/styles.css` controls the dark colour palette, layout and fading dot pattern behind the portrait.
-- `public/profile.js` handles desktop navigation highlighting, the copyright year, the email copy button and analytics preferences.
+- `public/profile.js` handles desktop navigation highlighting, the copyright year, the email copy button and automatic cookieless analytics.
 - `public/assets/` contains the original profile photo converted to WebP, the browser tab icon and the local Geist font with its licence.
 - `public/404.html` directs visitors from retired pages back to the profile.
 - `public/CNAME` keeps the custom domain. Keep the Pages source set to GitHub Actions.

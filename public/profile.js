@@ -45,78 +45,36 @@ if (navigator.clipboard?.writeText) {
   });
 }
 
-// Load GA4 only on the public site and only after an explicit opt-in.
-if (location.origin === "https://www.derrickleeyy.com") {
+// Automatic cookieless measurement on the public site only.
+function measureVisit() {
+  if (location.origin !== "https://www.derrickleeyy.com") return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  // Honour refusals saved when the earlier banner was in use.
+  try {
+    if (localStorage.getItem("analytics-choice") === "no") return;
+  } catch { return; }
+
   const measurementId = "G-G2K21JPWJ9";
-  const key = "analytics-choice";
-  const prompt = document.getElementById(key);
-  const settings = document.getElementById("preferences");
-  const allow = document.getElementById("allow");
-  const decline = document.getElementById("decline");
-  const disabled = "ga-disable-" + measurementId;
-  let loaded = false;
-
-  function startAnalytics() {
-    if (loaded) return;
-    loaded = true;
-    window[disabled] = false;
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag("consent", "default", {
-      analytics_storage: "granted", ad_storage: "denied",
-      ad_user_data: "denied", ad_personalization: "denied"
-    });
-    gtag("js", new Date());
-    gtag("config", measurementId, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_domain: "none",
-      page_location: location.origin + location.pathname
-    });
-    const tag = document.createElement("script");
-    tag.async = true;
-    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
-    document.head.appendChild(tag);
-  }
-
-  function showPrompt(show) {
-    prompt.hidden = !show;
-    settings.setAttribute("aria-expanded", String(show));
-  }
-
-  function apply(choice) {
-    showPrompt(choice !== "yes" && choice !== "no");
-    if (choice === "yes") {
-      startAnalytics();
-    } else if (choice === "no") {
-      window[disabled] = true;
-      // Clear the visitor and session cookies, including the previous site's domain cookies.
-      for (const name of ["_ga", "_ga_" + measurementId.slice(2)]) {
-        for (const scope of ["", "; Domain=derrickleeyy.com"]) {
-          document.cookie = name + "=; Max-Age=0; Path=/" + scope;
-        }
-      }
-      if (loaded) location.reload();
-    }
-  }
-
-  function choose(choice) {
-    try { localStorage.setItem(key, choice); } catch { /* Use this page only. */ }
-    apply(choice);
-    settings.focus({ preventScroll: true });
-  }
-
-  settings.hidden = false;
-  settings.addEventListener("click", () => {
-    showPrompt(prompt.hidden);
-    if (!prompt.hidden) decline.focus();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  // Set storage restrictions before loading the tag or queuing any events.
+  gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
   });
-  allow.addEventListener("click", () => choose("yes"));
-  decline.addEventListener("click", () => choose("no"));
-  window.addEventListener("storage", event => {
-    if (event.key === key || event.key === null) apply(event.newValue || "no");
+  gtag("js", new Date());
+  gtag("config", measurementId, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: location.origin + location.pathname,
+    page_referrer: ""
   });
-  let choice;
-  try { choice = localStorage.getItem(key); } catch { /* Ask on this visit. */ }
-  apply(choice);
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.referrerPolicy = "no-referrer";
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+  document.head.appendChild(tag);
 }
+measureVisit();
