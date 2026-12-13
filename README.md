@@ -16,9 +16,9 @@ Ask ChatGPT with GitHub access to this repository to edit and publish the page, 
 
 ## Files
 
-- `public/styles.css` controls the layout, colours and scale around the portrait.
+- `public/styles.css` controls the layout, colours and fading dot pattern behind the portrait.
 - `public/profile.js` handles dark mode, desktop navigation highlighting, Singapore time and the email copy button.
-- `public/assets/` contains the original profile photo converted to WebP, the DL monogram and the local Geist font with its licence.
+- `public/assets/` contains the original profile photo converted to WebP, the browser tab icon and the local Geist font with its licence.
 - `public/404.html` directs visitors from retired pages back to the profile.
 - `public/CNAME` keeps the custom domain. Keep the Pages source set to GitHub Actions.
 
