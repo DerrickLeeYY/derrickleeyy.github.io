@@ -19,11 +19,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Generate the downloadable CV from the same HTML
-        run: |
-          python3 -m venv "$RUNNER_TEMP/cv"
-          "$RUNNER_TEMP/cv/bin/pip" install --quiet weasyprint==70.0
-          "$RUNNER_TEMP/cv/bin/weasyprint" -q --pdf-tags public/index.html public/Derrick-Lee-CV.pdf
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

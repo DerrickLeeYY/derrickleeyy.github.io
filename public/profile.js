@@ -1,41 +1,11 @@
 // The résumé and all its links work without this script.
 const header = document.querySelector(".masthead");
 const nav = document.querySelector("nav");
-const menu = document.querySelector(".menu");
-const compact = matchMedia("(max-width: 58rem)");
-
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  nav.classList.toggle("is-open", open);
-}
-function updateMenu() {
-  menu.hidden = !compact.matches;
-  setMenu(false);
-}
-header.classList.add("interactive");
-updateMenu();
-compact.addEventListener("change", updateMenu);
-menu.addEventListener("click", () => {
-  const open = menu.getAttribute("aria-expanded") !== "true";
-  setMenu(open);
-  if (open) nav.querySelector("a").focus({ preventScroll: true });
-});
-document.addEventListener("click", (event) => {
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && nav.classList.contains("is-open")) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-header.addEventListener("focusout", (event) => {
-  if (!header.contains(event.relatedTarget)) setMenu(false);
-});
 
 const links = [...nav.querySelectorAll("a")];
 const sections = links.map(link => document.querySelector(link.hash));
 function markSection() {
+  if (!nav.offsetWidth) return;
   // On wider screens the two sections in a row share a scroll position.
   const distance = innerHeight * .32;
   const positions = sections.map(section => section.getBoundingClientRect().top);

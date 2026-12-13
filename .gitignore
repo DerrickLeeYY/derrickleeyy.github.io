@@ -1,5 +1,4 @@
-# Generated CV and local tooling
-public/Derrick-Lee-CV.pdf
+# Local tooling
 .venv/
 .DS_Store
 .env
