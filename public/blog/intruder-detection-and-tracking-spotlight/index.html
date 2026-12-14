@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1420">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intruder Detection &amp; Tracking Spotlight — Derrick Lee</title>
+  <meta name="description" content="Intruder Detection &amp; Tracking Spotlight by Derrick Lee.">
+  <meta name="author" content="Derrick Lee">
+  <link rel="canonical" href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Intruder Detection &amp; Tracking Spotlight — Derrick Lee">
+  <meta property="og:description" content="Intruder Detection &amp; Tracking Spotlight by Derrick Lee.">
+  <meta property="og:url" content="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/">
+  <link rel="icon" type="image/svg+xml" href="/assets/dl.svg">
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script src="/profile.js?v=6" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap toolbar">
+      <a class="full-name" href="/" aria-label="Lee Yuan Yeh Derrick, home">Lee Yuan Yeh Derrick</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#awards">Awards</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap journal" tabindex="-1">
+    <article>
+      <header class="post-header">
+        <div class="byline"><a href="/blog/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>All posts</a><time datetime="2023-11-30">30 Nov 2023</time></div>
+        <h1>Intruder Detection &amp; Tracking Spotlight</h1>
+      </header>
+      <div class="prose">
+        <h2 id="context">Context</h2>
+        <p>This project was for a robotics module where we were given a certain number of motors and had free reign to design a robot arm for any application. After much back and forth between the members, we decided that we wanted something that no other group could have done before. After too many weeks of ideation, we finally came up with the idea to do an intruder detection spotlight arm that would use machine learning and a camera to identify humans, and track them with a spotlight in real time. Kind of like in old cartoon skits where a prisoner is shone in a moving spotlight that tracks them.</p>
+        <p>The idea actually evolved from initially wanting to use an Xbox 360 Kinect to a webcam. We wanted to use the 3D radar mapping capabilities of the Kinect 360 to make coordinate transformation easier but after I tested the Kinect for 2-3 weeks, we determined that there is not enough support for the Kinect 360 to integrate well with the newer version of Python we were running. It was a tough but necessary decision for the project to move forward.</p>
+        <p>My responsibilities in the team was mainly for setting up and connecting a machine learning model with python and computer vision. This meant that I needed to convert the coordinate data from the webcam and turn it into usable information for inverse kinematics to work.</p>
+        <h3>Data Processing Flowchart:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/1.png" aria-label="View full size — Data Processing Flowchart"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/1.png" alt="Data Processing Flowchart" width="1121" height="495" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>The first 3 bubbles were my key responsibilities.</li>
+        </ul>
+        <h2 id="equipment">Equipment</h2>
+        <p>The following were the additional things we had to use to make this project a reality.</p>
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/2.png" aria-label="View full size — CAD Models"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/2.png" alt="CAD Models" width="1129" height="456" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>These models were done and 3D-printed by my wonderful group mates.</li>
+        </ul>
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/3.png" aria-label="View full size — Items"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/3.png" alt="Items" width="937" height="437" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>A webcam.</li>
+        <li>A small but high intensity torchlight.</li>
+        </ul>
+        <h2 id="computer-vision--machine-learning-implementation">Computer Vision &amp; Machine Learning Implementation</h2>
+        <p>There's not much to say here to be honest, OpenCV library was used to enable Python to access the webcam and there were many pre-trained machine learning model on the internet. I just chose a few that were fast enough to enable relatively smooth tracking on laptop hardware. YoloV4 was the final model that had a good mix of performance and accuracy of detection.</p>
+        <p>Most of the exciting things that happened during this stage occurred when I was experimenting with the Kinect 360 but those memories are better left untouched :')</p>
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/8.png" aria-label="View full size — Testing"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/8.png" alt="Testing" width="435" height="318" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>What the YoloV4 model detects. I coded it such that if it detects multiple humans in frame, it will calculate the amount of area that the human takes up in frame and chooses the human that gives the largest area.</li>
+        </ul>
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/9.png" aria-label="View full size — 2D Coords"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/9.png" alt="2D Coords" width="413" height="280" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>The dynamic output after detecting the largest human and calculating the coordinates in terms of pixels.</li>
+        </ul>
+        <h2 id="2d-to-3d-coordinate-conversion">2D to 3D Coordinate Conversion</h2>
+        <p>This was something we paid no attention to during the early stages of the project. "It's going to be simple", we thought. Oh, how wrong we were.</p>
+        <p>This stage of the project was easily the largest hurdle for us and took the longest amount of time to troubleshoot and get right. In fact, we literally only got it working 100% the day before the showcase of our project. The main problem was that we did not understand what was the exact cause of the many issues we have experienced. Additionally, due to the dynamic nature of the project, the issues manifest themselves in different ways based on the different methods we try. This made it really hard to pinpoint and identify the exact problem.</p>
+        <p>Listed in the table below are all the methods we have tried.</p>
+        <table>
+        <thead>
+        <tr class="header">
+        <th><strong>Method</strong></th>
+        <th><strong>Issues</strong></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="odd">
+        <td><strong>Converted 2D coordinates into a flat 3D plane in front of the robot arm.</strong></td>
+        <td>The robot arm could move, but due to geometry misalignment, it did not point at the correct location where the human was standing.</td>
+        </tr>
+        <tr class="even">
+        <td><strong>Converted the 2D coordinates into a half-sphere in front of the robot arm.</strong></td>
+        <td>The program ceased to function because the webcam's axis range exceeded the sphere's radius, causing a math error.</td>
+        </tr>
+        <tr class="odd">
+        <td><strong>Formulated a double parabola equation to map 2D coordinates into a 3D curved surface in front of the robot arm.</strong></td>
+        <td>Introduced a new issue where scaling the 2D coordinates resulted in inaccurate pointing at the target’s location.</td>
+        </tr>
+        <tr class="even">
+        <td><strong>Formulated an equation to map 2D coordinates into a half-cylinder in front of the robot.</strong></td>
+        <td>Made the robot arm turn excessively to the left and right.</td>
+        </tr>
+        <tr class="odd">
+        <td><strong>Formulated an equation to map 2D coordinates into a quarter-cylinder in front of the robot.</strong></td>
+        <td>No issues. Provided the most accurate tracking result and allowed easy incorporation of scaling directly into the equations.</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>In hindsight, the solution was so simple all along. I only had the eureka moment 2 days before our showcase of the project where I finally understood why the problems had been occurring. The problem was, we were initially mapping 2D to 3D coordinates haphazardly without giving a thought to the actual range of motion of our physical robot arm. This was the cause of our downfall.</p>
+        <p>Once I understood the problem, I then created some formulas to convert 2D coordinates into 3D coordinates in a quarter cylinder shape, which better represented the range of motion of our robot arm.</p>
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/6.png" aria-label="View full size — Formulas"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/6.png" alt="Formulas" width="712" height="461" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>I know it does not mean much to anyone, but here are the project-saving formulas. I was and still am very proud of them.</li>
+        </ul>
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/5.png" aria-label="View full size — 2D to 3D"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/5.png" alt="2D to 3D" width="732" height="977" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>With this, the robot started working without math errors, crashes, and a multitude of other issues.</li>
+        </ul>
+        <h2 id="conclusion">Conclusion</h2>
+        <p>In conclusion, don't underestimate how tough some things might be even if they seem simple at first. Or else you might have to pay by staying back in school until 9pm for 3 days straight like we did trying to rectify one issue.</p>
+        <p>Also, here are some other details and photos about the project you might find interesting.</p>
+        <h3>Logic Flowchart:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/7.png" aria-label="View full size — Logic Flowchart"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/7.png" alt="Logic Flowchart" width="584" height="763" loading="lazy" decoding="async"></a></figure>
+        <h3>Complete Setup:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/4.png" aria-label="View full size — Complete Setup"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/4.png" alt="Complete Setup" width="520" height="571" loading="lazy" decoding="async"></a></figure>
+        <h3>Our Spotlight Arm Tracking Someone:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/tracking.gif" aria-label="View full size — Spotlight Arm Tracking Someone"><img src="https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/tracking.gif" alt="Spotlight Arm Tracking Someone" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </article>
+    <a class="return" href="/blog/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>All posts</a>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Derrick Lee</span>
+    <div class="contact">
+      <a href="mailto:derrickleeyy@gmail.com">derrickleeyy@gmail.com</a>
+      <button class="icon-button copy" type="button" aria-label="Copy email address" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+      </button>
+      <span role="status" class="copy-status"></span>
+    </div>
+  </footer>
+
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5q0-2-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/>
+    </symbol>
+  </svg>
+</body>
+</html>

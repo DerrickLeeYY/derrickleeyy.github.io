@@ -293,7 +293,7 @@ footer { min-height: 6.6rem; justify-content: space-between; color: var(--muted)
 }
 @media (max-width: 58rem) {
   :root { --header: 4.5rem; }
-  nav { display: none; }
+  nav a:not([href="/blog/"]) { display: none; }
   .masthead { position: static; }
   html { scroll-padding-top: 1rem; }
   h1 { font-size: 8vw; }
@@ -308,7 +308,7 @@ footer { min-height: 6.6rem; justify-content: space-between; color: var(--muted)
 @media (max-width: 48rem) {
   :root { --gutter: max(1.4rem, 6vw); --header: 4.3rem; }
   .wrap { max-width: 36rem; }
-  .toolbar { justify-content: center; }
+  .toolbar { max-width: none; }
   .hero .wrap { display: flex; flex-direction: column-reverse; gap: 2rem; padding-block: 3.2rem 2.8rem; }
   .profile { text-align: center; }
   .place, .socials { justify-content: center; }

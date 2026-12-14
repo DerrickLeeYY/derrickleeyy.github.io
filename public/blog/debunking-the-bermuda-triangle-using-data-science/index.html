@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1420">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debunking the Bermuda Triangle Mystery Using Data Science — Derrick Lee</title>
+  <meta name="description" content="Debunking the Bermuda Triangle Mystery Using Data Science by Derrick Lee.">
+  <meta name="author" content="Derrick Lee">
+  <link rel="canonical" href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Debunking the Bermuda Triangle Mystery Using Data Science — Derrick Lee">
+  <meta property="og:description" content="Debunking the Bermuda Triangle Mystery Using Data Science by Derrick Lee.">
+  <meta property="og:url" content="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/">
+  <link rel="icon" type="image/svg+xml" href="/assets/dl.svg">
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script src="/profile.js?v=6" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap toolbar">
+      <a class="full-name" href="/" aria-label="Lee Yuan Yeh Derrick, home">Lee Yuan Yeh Derrick</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#awards">Awards</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap journal" tabindex="-1">
+    <article>
+      <header class="post-header">
+        <div class="byline"><a href="/blog/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>All posts</a><time datetime="2021-10-31">31 Oct 2021</time></div>
+        <h1>Debunking the Bermuda Triangle Mystery Using Data Science</h1>
+      </header>
+      <div class="prose">
+        <h2 id="context">Context</h2>
+        <p>For this project, we were given a data set of 85,977 global aviation accidents data points collected over 50 years which consisted of data such as longitude and latitude data, type of accident, type of aircraft, etc.</p>
+        <p>After much thought, we realised that we might be able to debunk the mystery of the Bermuda triangle where aircraft and ships tend to disappear under mysterious circumstances.</p>
+        <p>Of course before starting on data analysis, data clean up is always required to remove erroneous points. We used boxplot and simple code to visually inspect the erroneous points and remove them from the data set.</p>
+        <h2 id="data-preparation-and-clean-up">Data Preparation and Clean-up</h2>
+        <h3>Before removal of erroneous data points:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/1.png" aria-label="View full size — boxplot with code"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/1.png" alt="boxplot with code" width="1588" height="755" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>Box plot looks completely wrong due to impossible extreme outliers.</li>
+        </ul>
+        <h3>After removal of erroneous data points:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/2.png" aria-label="View full size — boxplot"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/2.png" alt="boxplot" width="1904" height="453" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>A more normal-looking box plot after removal of erroneous points. This indicates that all erroneous points have been removed.</li>
+        </ul>
+        <h3>Joint plot Map:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/3.png" aria-label="View full size — joint plot map"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/3.png" alt="joint plot map" width="1393" height="1019" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>With the erroneous points gone, a joint plot of longitude and latitude results in something that resembles the world map. This makes sense because we expect more accidents to occur near land as the majority of aviation accidents occur during take-off and landing.</li>
+        <li>The points do not fit exactly on the world map because of the map projection distortion when projecting from a 3D sphere to a 2D image.</li>
+        </ul>
+        <h2 id="novel-filtering-of-points-within-a-triangle">Novel Filtering of Points Within a Triangle</h2>
+        <p>Now that we have a joint plot map of aviation accidents, we have to filter the data that are found within the Bermuda triangle. This was where we hit a snag. There was no built in function to filter out data points in a triangular shape.</p>
+        <p>We spent a few days thinking about ways to achieve this and it was only after an epiphany that I realised secondary school maths could finally come into good use. y = mx + c. Using this formula and the longitude and latitude of each corner of the Bermuda triangle, we were able to determine if a point was able or below a side of the triangle, one data frame for each side of the triangle, repeat this 3 times and by finding duplicates between all 3 data frames, it will give us a data frame with only the points found within the triangle.</p>
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/7.png" aria-label="View full size — filtering principle"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/7.png" alt="filtering principle" width="656" height="582" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>Here is a visual representation of that messy train of thought. The darkest part has the most overlaps and hence represents the area with 3 duplicate points.</li>
+        </ul>
+        <p>Lo and behold,</p>
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/4.png" aria-label="View full size — Filtered data"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/4.png" alt="Filtered data" width="562" height="276" loading="lazy" decoding="async"></a></figure>
+        <p><strong>It worked!</strong></p>
+        <p>Out of 85,977 accidents, we have identified <strong>56</strong> points that fall within the Bermuda triangle.</p>
+        <p>Things weren't looking good for this myth.</p>
+        <h2 id="conclusion">Conclusion</h2>
+        <p>The main idea of this was to use the filtered data points from within the Bermuda triangle to see if anything stands out statistically.</p>
+        <p>To cut the long story short, it was pretty normal.</p>
+        <p>We ran a bunch of comparisons and ultimately came up with nothing. There is nothing that shows that there is a higher incidence rate of anything within the Bermuda triangle.</p>
+        <p>The other comparisons were pretty lacklustre so I'll just share the most visually appealing comparison we made.</p>
+        <h3>Anomaly Detection Example:</h3>
+        
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/5.png" aria-label="View full size — Triangle data"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/5.png" alt="Triangle data" width="1955" height="1087" loading="lazy" decoding="async"></a></figure>
+        <figure><a href="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/6.png" aria-label="View full size — Triangle data"><img src="https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/6.png" alt="Triangle data" width="819" height="748" loading="lazy" decoding="async"></a></figure>
+        <ul>
+        <li>Anomaly detection shows points which are very close together in high amounts. In layman terms, if the Bermuda triangle was truly a place where a lot of aviation incidents occur, it should be the only portion of the map that will show up in a red colour. The fact that all those other land masses show up as red before the Bermuda triangle does indicates that this myth is busted.</li>
+        </ul>
+        <p>The highlight of this project was figuring out how to filter out the data within a triangular shape. It was a novel method that will probably not have any other uses besides for this. The fact that I came up with this solution before the advent of LLMs is a surprise to myself even to this day.</p>
+      </div>
+    </article>
+    <a class="return" href="/blog/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>All posts</a>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Derrick Lee</span>
+    <div class="contact">
+      <a href="mailto:derrickleeyy@gmail.com">derrickleeyy@gmail.com</a>
+      <button class="icon-button copy" type="button" aria-label="Copy email address" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+      </button>
+      <span role="status" class="copy-status"></span>
+    </div>
+  </footer>
+
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5q0-2-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/>
+    </symbol>
+  </svg>
+</body>
+</html>

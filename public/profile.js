@@ -2,10 +2,10 @@
 const header = document.querySelector(".masthead");
 const nav = document.querySelector("nav");
 
-const links = [...nav.querySelectorAll("a")];
+const links = [...nav.querySelectorAll('a[href^="#"]')];
 const sections = links.map(link => document.querySelector(link.hash));
 function markSection() {
-  if (!nav.offsetWidth) return;
+  if (!links.length || !links[0].offsetWidth) return;
   // On wider screens the two sections in a row share a scroll position.
   const distance = innerHeight * .32;
   const positions = sections.map(section => section.getBoundingClientRect().top);
