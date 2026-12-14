@@ -218,6 +218,10 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; letter-spacing: -.
 .date { font-size: .91rem; color: var(--muted); font-weight: 430; padding-top: .15rem; font-variant-numeric: tabular-nums; }
 .timeline li { position: relative; padding-left: 2.15rem; }
 .timeline li:not(:last-child) { padding-bottom: 1.8rem; }
+#experience { align-self: start; }
+@media screen and (min-width: 63.001rem) {
+  #experience li:not(:last-child) { padding-bottom: 2.75rem; }
+}
 .timeline li::before, .timeline li::after { content: ""; position: absolute; top: .77rem; left: .81rem; }
 .timeline li:not(:last-child)::before { height: 100%; width: 1px; background: var(--line); }
 .timeline li::after {
@@ -251,11 +255,6 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; letter-spacing: -.
 .coursework th:last-child { width: 1%; padding-left: .75rem; white-space: nowrap; }
 /* Leave room for a trailing sign without shifting the letter. */
 .coursework td { text-align: left; padding-left: 1.35rem; font-weight: 620; color: var(--accent); white-space: nowrap; }
-@media (min-width: 48.001rem) {
-  #experience { display: flex; flex-direction: column; }
-  #experience .timeline { display: flex; flex-direction: column; flex: 1; }
-  #experience li:not(:last-child) { flex: 1; align-content: start; }
-}
 
 /* Paper and awards */
 .publication h3 { text-wrap: balance; font-size: 1.145rem; line-height: 1.45; margin-bottom: .62rem; }
