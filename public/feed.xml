@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Derrick Lee’s engineering blog</title>
+    <link>https://www.derrickleeyy.com/blog/</link>
+    <description>Derrick Lee writes about starting a PhD at NTU, programming robots, designing a lunar rover and testing the Bermuda Triangle myth with aviation data.</description>
+    <language>en-SG</language>
+    <atom:link href="https://www.derrickleeyy.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Starting My PhD</title>
+      <link>https://www.derrickleeyy.com/blog/starting-my-phd/</link>
+      <guid>https://www.derrickleeyy.com/blog/starting-my-phd/</guid>
+      <description>Derrick Lee reflects on his first year at NTU, moving from AI to refrigeration compressors, publishing his first paper and visiting Ho Chi Minh City.</description>
+      <pubDate>Mon, 14 Dec 2026 16:38:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Autonomous Ball Collecting &amp; Dispensing Robot</title>
+      <link>https://www.derrickleeyy.com/blog/autonomous-ball-collection-robot/</link>
+      <guid>https://www.derrickleeyy.com/blog/autonomous-ball-collection-robot/</guid>
+      <description>Derrick Lee explains how his team calibrated infrared sensors, programmed turns and corrected overshoot in a robot that collects and dispenses tennis balls.</description>
+      <pubDate>Wed, 28 Feb 2024 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Intruder Detection &amp; Tracking Spotlight</title>
+      <link>https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/</link>
+      <guid>https://www.derrickleeyy.com/blog/intruder-detection-and-tracking-spotlight/</guid>
+      <description>Derrick Lee describes how his team used YOLOv4, OpenCV and a robotic arm to aim a spotlight at a moving person and map camera coordinates to the arm’s reach.</description>
+      <pubDate>Thu, 30 Nov 2023 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Novel Design of a Lunar Rover</title>
+      <link>https://www.derrickleeyy.com/blog/design-of-a-novel-lunar-rover/</link>
+      <guid>https://www.derrickleeyy.com/blog/design-of-a-novel-lunar-rover/</guid>
+      <description>Derrick Lee shares the MoonDog lunar rover concept, its walking limbs and the SolidWorks stress and motion simulations for NTU’s lunar exploration challenge.</description>
+      <pubDate>Thu, 31 Mar 2022 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Debunking the Bermuda Triangle Mystery Using Data Science</title>
+      <link>https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/</link>
+      <guid>https://www.derrickleeyy.com/blog/debunking-the-bermuda-triangle-using-data-science/</guid>
+      <description>Derrick Lee explains how his team filtered 85,977 aviation accident records with straight-line equations to test the Bermuda Triangle myth.</description>
+      <pubDate>Sun, 31 Oct 2021 00:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>
