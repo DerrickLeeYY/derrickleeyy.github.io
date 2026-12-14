@@ -362,7 +362,7 @@ footer { min-height: 6.6rem; justify-content: space-between; color: var(--muted)
 }
 
 @media print {
-  .masthead, .skip, .socials, .portrait, .icon, .back, .copy { display: none; }
+  .masthead, .skip, .socials, .portrait, .icon, .copy { display: none; }
   :root {
     color-scheme: light;
     --ink: #101724;
