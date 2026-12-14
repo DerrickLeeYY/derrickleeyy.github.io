@@ -41,6 +41,7 @@
 .prose figure { margin: 1.8em auto; }
 .prose figure a { display: block; width: fit-content; max-width: 100%; margin-inline: auto; cursor: zoom-in; }
 .prose img { display: block; max-width: 100%; height: auto; border-radius: .55rem; background: white; color: #101724; }
+.prose figcaption { margin-top: .65rem; font-size: .94rem; color: var(--muted); line-height: 1.5; text-align: center; text-wrap: balance; }
 .prose table { width: 100%; border-collapse: collapse; font-size: .9em; line-height: 1.55; }
 .prose th, .prose td { padding: .85em; border: 1px solid var(--edge); text-align: left; vertical-align: top; }
 .prose th { background: var(--wash); }
